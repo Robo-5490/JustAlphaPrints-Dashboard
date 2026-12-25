@@ -1,0 +1,392 @@
+/* JustAlphaPrints — UI/UX Revamp (Graphite & Teal Studio Theme) */
+
+:root {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --default-font-family: var(--font-sans);
+
+  --bg: #f6f7f4;
+  --bg2: #edeef0;
+  --surface: #ffffff;
+  --surface2: #f1f3f2;
+  --glass: rgba(255, 255, 255, 0.88);
+  --line: rgba(15, 23, 28, 0.085);
+  --line-strong: rgba(15, 23, 28, 0.15);
+  --ink: #0f171c;
+  --muted: #5a6972;
+  --accent: #0d9488;
+  --accent2: #0284c7;
+  --accent-soft: rgba(13, 148, 136, 0.11);
+  --glow: rgba(13, 148, 136, 0.16);
+  --shadow: 0 1px 2px rgba(15, 23, 28, 0.04), 0 8px 24px -12px rgba(15, 23, 28, 0.10);
+  --shadow-hover: 0 2px 6px rgba(15, 23, 28, 0.05), 0 16px 32px -14px rgba(15, 23, 28, 0.14);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --dot-color: rgba(15, 23, 28, 0.045);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0d10;
+  --bg2: #101318;
+  --surface: #12161c;
+  --surface2: #191e26;
+  --glass: rgba(18, 22, 28, 0.84);
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --ink: #eef2f5;
+  --muted: #8a97a6;
+  --accent: #2dd4bf;
+  --accent2: #38bdf8;
+  --accent-soft: rgba(45, 212, 191, 0.13);
+  --glow: rgba(20, 184, 166, 0.18);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.72);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.055) inset, 0 18px 38px -14px rgba(0, 0, 0, 0.85);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  --dot-color: rgba(255, 255, 255, 0.032);
+  color-scheme: dark;
+}
+
+/* Subtle build-plate micro dot grid & restrained ambient lighting */
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+body:before {
+  background:
+    radial-gradient(960px 500px at 88% -12%, var(--glow), transparent 62%),
+    radial-gradient(760px 440px at -8% 108%, rgba(14, 165, 233, 0.08), transparent 62%),
+    radial-gradient(var(--dot-color) 1px, transparent 1px),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  background-size: auto, auto, 24px 24px, auto;
+}
+
+/* Headings & refined display gradient */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.bg-gradient-to-r.from-\[\#2f7bff\].to-\[\#00d4ff\] {
+  background-image: linear-gradient(110deg, var(--accent), var(--accent2));
+}
+
+/* Sidebar — clean full-height rail */
+aside.glass {
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: none;
+}
+
+.dark aside.glass {
+  background: color-mix(in srgb, var(--bg2) 86%, transparent);
+}
+
+/* Elevated surfaces & cards */
+.glass,
+.card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--specular), var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  transition: border-color 0.2s var(--ease-out-expo),
+              box-shadow 0.25s var(--ease-out-expo),
+              transform 0.25s var(--ease-out-expo),
+              background-color 0.2s var(--ease-out-expo);
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.card.group:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--specular), var(--shadow-hover);
+}
+
+/* Tame KPI corner glow orbs for cleaner readability */
+.card .blur-2xl.opacity-25 {
+  opacity: 0.11;
+  filter: blur(28px);
+}
+.card.group:hover .blur-2xl.opacity-25 {
+  opacity: 0.2;
+}
+
+/* Crisp KPI numbers */
+.card .num.text-\[26px\] {
+  font-size: 1.55rem;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+/* Navigation links — sleek pill with subtle left indicator */
+.nav-link {
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: all 0.18s var(--ease-out-expo);
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: var(--surface2);
+  border-color: var(--line);
+}
+
+.nav-link.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+}
+
+/* Buttons — tactile, crisp inner highlight */
+.btn {
+  border-radius: 0.68rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: transform 0.15s var(--ease-out-expo),
+              box-shadow 0.2s var(--ease-out-expo),
+              border-color 0.2s var(--ease-out-expo),
+              background-color 0.2s var(--ease-out-expo),
+              filter 0.2s var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset,
+              0 6px 18px -6px rgba(13, 148, 136, 0.62);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset,
+              0 10px 24px -6px rgba(13, 148, 136, 0.72);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: var(--specular);
+}
+
+.btn-ghost:hover {
+  background: var(--surface2);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset,
+              0 6px 16px -6px rgba(244, 63, 94, 0.55);
+}
+
+/* Icon buttons */
+.icon-btn {
+  border-radius: 0.6rem;
+  transition: all 0.16s var(--ease-out-expo);
+}
+
+.icon-btn:hover {
+  background: var(--surface2);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* Inputs, selects, textareas */
+.inp {
+  border-radius: 0.68rem;
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0.62rem 0.85rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) inset;
+  transition: border-color 0.18s var(--ease-out-expo),
+              box-shadow 0.18s var(--ease-out-expo),
+              background-color 0.18s var(--ease-out-expo);
+}
+
+.dark .inp {
+  background: rgba(9, 10, 15, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28) inset;
+}
+
+.inp:hover {
+  border-color: var(--line-strong);
+}
+
+.inp:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+select.inp {
+  padding-right: 2.1rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Filter chips */
+.chip {
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 0.36rem 0.78rem;
+  font-weight: 500;
+  transition: all 0.16s var(--ease-out-expo);
+}
+
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: var(--surface2);
+}
+
+.chip.on {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  border-color: transparent;
+  box-shadow: 0 4px 12px -4px rgba(13, 148, 136, 0.62);
+  font-weight: 600;
+}
+
+/* Tables — crisp rhythm & subtle hover */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead tr {
+  background: color-mix(in srgb, var(--surface2) 70%, transparent);
+}
+
+.th {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0.85rem;
+}
+
+.td {
+  padding: 0.82rem 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface2) 65%, transparent);
+}
+
+tbody tr:last-child .td {
+  border-bottom: 0;
+}
+
+/* List dividers inside cards */
+.divide-line > :not(:last-child) {
+  border-color: color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+/* Animations — smoother spring curve */
+.anim-up {
+  animation: fade-up 0.38s var(--ease-out-expo) both;
+}
+
+.anim-scale {
+  animation: scale-in 0.22s var(--ease-out-expo) both;
+}
+
+.anim-toast {
+  animation: toast-in 0.26s var(--ease-out-expo) both;
+}
+
+/* Focus & selection polish */
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Minimal translucent scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 35%, transparent) transparent;
+}
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 32%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 52%, transparent);
+}
+
+/* Mobile top bar spacing refinement */
+header.glass {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  box-shadow: none;
+}
